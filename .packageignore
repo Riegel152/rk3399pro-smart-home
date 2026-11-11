@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+logs/
+dist/
+data/*.db
+assets/audio/*.wav
+assets/audio/tts_cache/
+backup_voice_*/
+*.bak*
+ui_preview_*.png

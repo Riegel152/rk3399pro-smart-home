@@ -1,0 +1,22 @@
+{
+  "name": "智能家居手机控制",
+  "short_name": "智能家居",
+  "description": "RK3399Pro 智能家居手机控制面板",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f3f8fc",
+  "theme_color": "#f5fbff",
+  "icons": [
+    {
+      "src": "/assets/images/ui_v2/smart.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/images/ui_v2/home_control_bg.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+#!/bin/bash
+set -u
+
+LOG_FILE="/opt/smarthome-ai/logs/smart_home.log"
+mkdir -p "$(dirname "$LOG_FILE")"
+touch "$LOG_FILE"
+exec tail -f "$LOG_FILE"

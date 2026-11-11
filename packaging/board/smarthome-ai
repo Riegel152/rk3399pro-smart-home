@@ -1,0 +1,19 @@
+#!/bin/bash
+set -u
+
+APP_DIR="/opt/smarthome-ai"
+BOARD_RUNNER="$APP_DIR/packaging/board/run_smart_home_root.sh"
+DESKTOP_USER="${SUDO_USER:-${USER:-nle}}"
+DISPLAY_VALUE="${DISPLAY:-:0}"
+XAUTH_VALUE="${XAUTHORITY:-/home/$DESKTOP_USER/.Xauthority}"
+
+if ps -eo args= | grep -E 'python3 .*run\.py' | grep -v grep >/dev/null 2>&1; then
+  echo "SmartHome AI is already running."
+  exit 0
+fi
+
+if command -v xhost >/dev/null 2>&1; then
+  xhost +SI:localuser:root >/dev/null 2>&1 || true
+fi
+
+exec sudo -n "$BOARD_RUNNER" "$DISPLAY_VALUE" "$XAUTH_VALUE"

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5fbff">
+  <title>智能家居手机控制</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <main class="app">
+    <section id="authView" class="auth-view">
+      <div class="auth-card">
+        <img class="auth-icon" src="/assets/images/ui_v2/smart.png" alt="">
+        <h1>智能家居控制</h1>
+        <p>输入访问口令后连接开发板</p>
+        <form id="authForm">
+          <input id="tokenInput" type="password" autocomplete="current-password" placeholder="访问口令">
+          <button type="submit">连接</button>
+        </form>
+        <div id="authMessage" class="message"></div>
+      </div>
+    </section>
+
+    <section id="controlView" class="control-view hidden">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">RK3399Pro Smart Home</p>
+          <h1>手机控制面板</h1>
+        </div>
+        <div class="online-pill" id="onlineState">连接中</div>
+      </header>
+
+      <section class="hero-panel">
+        <div>
+          <p id="dateText" class="date-text">--</p>
+          <p id="timeText" class="time-text">--:--:--</p>
+        </div>
+        <div class="version-box">
+          <span>版本</span>
+          <strong id="versionText">--</strong>
+        </div>
+      </section>
+
+      <section class="status-grid">
+        <article class="status-card">
+          <span>客厅灯</span>
+          <strong id="livingStatus">--</strong>
+        </article>
+        <article class="status-card">
+          <span>卧室灯</span>
+          <strong id="bedroomStatus">--</strong>
+        </article>
+        <article class="status-card">
+          <span>卫生间灯</span>
+          <strong id="bathroomStatus">--</strong>
+        </article>
+        <article class="status-card">
+          <span>风扇</span>
+          <strong id="fanStatus">--</strong>
+        </article>
+        <article class="status-card danger">
+          <span>门禁</span>
+          <strong id="doorStatus">--</strong>
+        </article>
+        <article class="status-card">
+          <span>人体</span>
+          <strong id="bodyStatus">--</strong>
+        </article>
+        <article class="status-card danger">
+          <span>安保</span>
+          <strong id="securityStatus">--</strong>
+        </article>
+        <article class="status-card">
+          <span>热点连接</span>
+          <strong id="hotspotStatus">--</strong>
+        </article>
+      </section>
+
+      <section class="sensor-panel">
+        <div>
+          <span>温度</span>
+          <strong id="temperatureText">--</strong>
+        </div>
+        <div>
+          <span>湿度</span>
+          <strong id="humidityText">--</strong>
+        </div>
+        <div>
+          <span>光照</span>
+          <strong id="lightText">--</strong>
+        </div>
+      </section>
+
+      <section class="controls">
+        <h2>设备控制</h2>
+        <div class="button-grid">
+          <button class="tile" data-action="living_light_toggle">
+            <img src="/assets/images/ui_v2/living_light.png" alt="">
+            <span>客厅灯</span>
+          </button>
+          <button class="tile" data-action="bedroom_light_toggle">
+            <img src="/assets/images/ui_v2/bedroom_light.png" alt="">
+            <span>卧室灯</span>
+          </button>
+          <button class="tile" data-action="bathroom_light_toggle">
+            <img src="/assets/images/ui_v2/bathroom_light.png" alt="">
+            <span>卫生间灯</span>
+          </button>
+          <button class="tile" data-action="all_lights_on">
+            <img src="/assets/images/ui_v2/all_lights.png" alt="">
+            <span>全部开灯</span>
+          </button>
+          <button class="tile" data-action="all_lights_off">
+            <img src="/assets/images/ui_v2/all_lights.png" alt="">
+            <span>全部关灯</span>
+          </button>
+          <button class="tile" data-action="fan_toggle">
+            <img src="/assets/images/ui_v2/fan.png" alt="">
+            <span>风扇</span>
+          </button>
+          <button class="tile danger-tile" data-action="door_open">
+            <img src="/assets/images/ui_v2/door.png" alt="">
+            <span>开门</span>
+          </button>
+          <button class="tile" data-action="door_close">
+            <img src="/assets/images/ui_v2/door.png" alt="">
+            <span>关门</span>
+          </button>
+          <button class="tile" data-action="refresh_status">
+            <img src="/assets/images/ui_v2/refresh.png" alt="">
+            <span>刷新</span>
+          </button>
+          <button id="securityToggleBtn" class="tile danger-tile" data-action="security_toggle">
+            <img src="/assets/images/ui_v2/smart.png" alt="">
+            <span>安保模式</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="controls">
+        <h2>智能功能</h2>
+        <div class="button-grid">
+          <button class="tile" data-action="voice_trigger">
+            <img src="/assets/images/ui_v2/voice.png" alt="">
+            <span>语音触发</span>
+          </button>
+          <button id="llmToggleBtn" class="tile" data-action="llm_start">
+            <img src="/assets/images/ui_v2/smart.png" alt="">
+            <span>智能小智</span>
+          </button>
+          <button class="tile" data-action="open_face_page">
+            <img src="/assets/images/ui_v2/face.png" alt="">
+            <span>人脸识别</span>
+          </button>
+          <button class="tile" data-action="open_register_page">
+            <img src="/assets/images/ui_v2/register.png" alt="">
+            <span>用户注册</span>
+          </button>
+          <button class="tile" data-action="back_home">
+            <img src="/assets/images/ui_v2/refresh.png" alt="">
+            <span>返回首页</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="volume-panel">
+        <div>
+          <h2>播报音量</h2>
+          <p id="volumeText">--%</p>
+        </div>
+        <input id="volumeSlider" type="range" min="0" max="100" step="1">
+      </section>
+
+      <section class="log-panel">
+        <h2>运行状态</h2>
+        <p id="voiceText">等待同步</p>
+        <p id="hotspotText">热点信息等待同步</p>
+        <p id="toastText" class="toast-line"></p>
+      </section>
+    </section>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+app:
+  name: "Smart Home Project"
+  debug: true
+
+camera:
+  index: 0
+  width: 640
+  height: 480
+
+serial:
+  enabled: true
+  port: "/dev/ttyS0"
+  baudrate: 9600
+  timeout: 0.2
+
+voice:
+  enabled: true
+  mode: "offline_dual"
+
+  # Board devices observed on 2026-05-20.
+  # arecord -l: "4K USB Camera" capture
+  # aplay -l: "USB Audio Device" playback
+  capture_device: "plughw:CARD=Camera,DEV=0"
+  playback_device: "plughw:CARD=Device,DEV=0"
+  sample_rate: 16000
+  channels: 1
+
+  manual_trigger_first: true
+  wake_enabled: true
+  wake_words:
+    - "你好小智"
+  wake_record_seconds: 3
+  command_record_seconds: 4
+  listen_timeout_seconds: 30
+
+  asr_backend: "sherpa-onnx"
+  vosk_model_path: "/home/nle/offline_asr/models/vosk-model-small-cn-0.22/vosk-model-small-cn-0.22"
+  asr_min_confidence: 0.55
+  asr_base_url: ""
+  asr_api_key: ""
+  sherpa_onnx_asr_model_dir: "/home/nle/offline_asr/models/sherpa-onnx-streaming-paraformer-bilingual-zh-en"
+  sherpa_onnx_asr_model_type: "online_paraformer"
+  sherpa_onnx_asr_encoder: ""
+  sherpa_onnx_asr_decoder: ""
+  sherpa_onnx_asr_joiner: ""
+  sherpa_onnx_asr_tokens: ""
+  sherpa_onnx_asr_num_threads: 4
+  sherpa_onnx_asr_provider: "cpu"
+  sherpa_onnx_asr_feature_dim: 80
+
+  llm_enabled: true
+  llm_base_url: "http://127.0.0.1:8080"
+  llm_model: "qwen2.5-0.5b-instruct"
+  llm_timeout_seconds: 20
+  llm_max_tokens: 80
+  llm_temperature: 0.2
+  llm_auto_start: true
+  llm_start_script: "/home/nle/offline_llm/start_llm.sh"
+
+  tts_backend: "sherpa-onnx"
+  tts_voice: "zh"
+  tts_speed: 150
+  tts_base_url: ""
+  tts_api_key: ""
+  sherpa_onnx_model_dir: "/home/nle/offline_tts/models/vits-melo-tts-zh_en"
+  sherpa_onnx_model: "/home/nle/offline_tts/models/vits-melo-tts-zh_en/model.onnx"
+  sherpa_onnx_num_threads: 4
+  sherpa_onnx_speed: 1.0
+  sherpa_onnx_speaker_id: 0
+  sherpa_onnx_cache_dir: "assets/audio/tts_cache"
+
+  input_wav: "assets/audio/input.wav"
+  wake_wav: "assets/audio/wake.wav"
+  mono_wav: "assets/audio/input_mono.wav"
+  reply_wav: "assets/audio/reply.wav"
+
+face:
+  sdk_enabled: true
+  similarity_threshold: 0.70
+  sdk_library_path: ""
+
+sensor:
+  mock: false
+  low_light_threshold: 250
+  high_temp_threshold: 30.0
+  temperature_port: "/dev/ttyS4"
+  temperature_baudrate: 9600
+  temperature_timeout: 0.5
+  temperature_protocol: "mxb0001"
+  temperature_frame_header: ""
+  temperature_frame_length: 0
+  temperature_value_offset: 0
+  temperature_value_length: 2
+  temperature_value_scale: 0.1
+  temperature_value_signed: false
+  temperature_value_endian: "big"
+  temperature_checksum: "none"
+
+database:
+  path: "data/face.db"
+
+fingerprint:
+  enabled: true
+  port: "/dev/ttyUSB0"
+  baudrate: 57600
+  start_id: 0
+  end_id: 300
+
+remote:
+  enabled: true
+  host: "0.0.0.0"
+  port: 8000
+  auth_token: "nle"
+  allow_cors: false
+
+hotspot:
+  enabled: true
+  auto_start: true
+  interface: "wlan0"
+  ssid: "SmartHome"
+  password: "12345678"
+  connection_name: "SmartHomeHotspot"
+  ip: "10.42.0.1"
+  start_script: "/usr/local/bin/start_smart_home_hotspot"
+  start_timeout_seconds: 20.0

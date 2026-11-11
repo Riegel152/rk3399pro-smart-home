@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=??????
+Comment=?? RK3399Pro ??????
+Exec=lxterminal -e /home/nle/smart_home_launcher/start_smart_home.sh
+Icon=system-run
+Terminal=false
+Categories=Utility;
+StartupNotify=true

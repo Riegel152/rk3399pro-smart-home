@@ -1,0 +1,48 @@
+# Python bytecode and local environments
+__pycache__/
+*.py[cod]
+*.pyd
+.venv/
+venv/
+env/
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Runtime state and generated output
+logs/
+dist/
+build/
+*.egg-info/
+*.bak*
+ui_preview_*.png
+
+# Local databases and registration data
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+
+# Captured/generated audio and TTS cache
+assets/audio/*.wav
+assets/audio/tts_cache/
+
+# Personal face samples
+assets/faces/
+
+# Older local snapshots
+backup_voice_*/
+
+# Local secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+
+# Downloaded model weights and packaged model archives
+models/
+runtime/llm/*.gguf
+runtime/llm/*.gguf.part
+runtime/llm/*.tar.gz
+runtime/llm/*.zip

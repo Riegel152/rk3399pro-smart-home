@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=开启SmartHome热点
+Comment=Start SmartHome Wi-Fi hotspot for phone control
+Exec=sudo /usr/local/bin/start_smart_home_hotspot
+Path=/home/nle
+Terminal=true
+Categories=Utility;

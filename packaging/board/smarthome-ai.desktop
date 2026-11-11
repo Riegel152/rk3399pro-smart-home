@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=智能家居控制中心
+Comment=Start RK3399Pro SmartHome AI
+Exec=/usr/local/bin/smarthome-ai
+Icon=/opt/smarthome-ai/assets/images/ui_v2/smart.png
+Terminal=false
+StartupNotify=false
+Categories=Utility;
